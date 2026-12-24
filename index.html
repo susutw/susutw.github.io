@@ -19,6 +19,18 @@
     <span aria-hidden="true">歡迎光臨我的小窩～</span>
     <span aria-hidden="true">歡迎光臨我的小窩～</span>
     <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
+    <span aria-hidden="true">歡迎光臨我的小窩～</span>
   </div>
 </div>
 
@@ -73,8 +85,10 @@
     hello.closest('[data-hello]').addEventListener('click', () => {
       i = (i + 1) % words.length;
       hello.textContent = words[i];
-      hello.classList.remove('again');
+      // 同一個動畫名稱不會自己重播：先清成 none、強制重排，再交回 CSS
+      hello.style.animation = 'none';
       void hello.offsetWidth;
+      hello.style.animation = '';
       hello.classList.add('again');
     });
   })();

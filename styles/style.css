@@ -1,8 +1,8 @@
-/* sudosu.tw 首頁。粉圓字型為子集，改了頁面文字要重新產生 fonts/huninn-subset.woff2（見 README）。 */
+/* sudosu.tw 首頁。字型是 jf 粉圓的子集（OFL，見 fonts/OFL.txt），依授權改名為 sudosu round；改了頁面文字要重新產生（見 README）。 */
 
 @font-face {
-  font-family: "Huninn";
-  src: url("../fonts/huninn-subset.woff2") format("woff2");
+  font-family: "sudosu round";
+  src: url("../fonts/sudosu-round.woff2") format("woff2");
   font-display: swap;
 }
 :root {
@@ -14,7 +14,7 @@
   --peach-soft: #ffe3d1;
   --rust: #bc390e;
   --line: #e9d8c6;
-  --font: "Huninn", "jf-openhuninn-2.1", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --font: "sudosu round", "jf-openhuninn-2.1", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -40,7 +40,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: scroll 22s linear infinite;
+  animation: scroll 55s linear infinite;
 }
 .marquee-track span {
   padding: 0 2.5em;
