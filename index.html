@@ -74,7 +74,8 @@
 </div>
 
 <main>
-  <button type="button" class="shot" data-hello aria-label="蘇蘇的手繪頭像：長髮、齊瀏海、圓眼鏡的女生。按一下換一句招呼"><span class="clip"><img src="images/su.jpeg" width="852" height="852" alt="" fetchpriority="high"></span><span class="hello" aria-live="polite">嗨！</span></button>
+  <button type="button" class="shot" data-hello aria-label="蘇蘇的手繪頭像：長髮、齊瀏海、圓眼鏡的女生。按一下換一句招呼"><span class="clip"><img src="images/su.jpeg" width="852" height="852" alt="" fetchpriority="high"></span><span class="hello" aria-hidden="true">嗨！</span></button>
+  <p class="sr-only" aria-live="polite"></p>
 
   <h1>蘇蘇<small>Susu</small></h1>
   <ul class="roles" aria-label="身分">
@@ -134,6 +135,8 @@
     hello.closest('[data-hello]').addEventListener('click', () => {
       i = (i + 1) % words.length;
       hello.textContent = words[i];
+      // 按鈕裡的內容不會被朗讀，改由按鈕外的隱藏區塊播報
+      document.querySelector('.sr-only[aria-live]').textContent = words[i];
       // 同一個動畫名稱不會自己重播：先清成 none、強制重排，再交回 CSS
       hello.style.animation = 'none';
       void hello.offsetWidth;
