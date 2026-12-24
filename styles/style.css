@@ -1,78 +1,176 @@
-body {
-    font-family: 'jf-openhuninn-1.1';
-    background-color: linen;
-}
+/* sudosu.tw 首頁。粉圓字型為子集，改了頁面文字要重新產生 fonts/huninn-subset.woff2（見 README）。 */
 
 @font-face {
-    font-family: "jf-openhuninn-1.1";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('https://raw.githubusercontent.com/justfont/open-huninn-font/master/font/jf-openhuninn-1.1.ttf');
+  font-family: "Huninn";
+  src: url("../fonts/huninn-subset.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --linen: #faf0e6;
+  --paper: #fffaf3;
+  --ink: #3b1e14;
+  --muted: #8a6f63;
+  --peach: #fea678;
+  --peach-soft: #ffe3d1;
+  --rust: #bc390e;
+  --line: #e9d8c6;
+  --font: "Huninn", "jf-openhuninn-2.1", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--linen);
+  /* 很淡的布紋 */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 80, 40, .025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120, 80, 40, .025) 0 1px, transparent 1px 4px);
+  color: var(--ink);
+  font: 18px/1.75 var(--font);
 }
 
-.welcome {
-    width: 500px;
-    font-size: 25px;
+/* 跑馬燈 */
+.marquee {
+  overflow: hidden;
+  border-bottom: 2px dashed var(--line);
+  background: var(--paper);
+  padding: 10px 0;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 22s linear infinite;
+}
+.marquee-track span {
+  padding: 0 2.5em;
+  font-size: 22px;
+  white-space: nowrap;
+  background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #c0ca33, #f9a825, #ff5722);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  text-align: center;
 }
 
-.info_links {
-    display: flex;
-    flex-direction: row;
-    /* 水平置中 */
-    justify-content: center;
-    /* 垂直置中 */
-    align-items: center;
-    font-size: 18px;
-    width: 550px;
+/* 頭像 */
+.shot {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 50%;
+  padding: 8px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink), 0 14px 30px -12px rgba(59, 30, 20, .35);
+  transition: transform .4s ease;
+}
+.shot { position: relative; cursor: pointer; }
+.shot:hover { transform: rotate(-6deg); }
+.hello {
+  position: absolute;
+  top: 2px;
+  right: -64px;
+  padding: 4px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 20px 20px 20px 4px;
+  background: var(--paper);
+  font-size: 20px;
+  white-space: nowrap;
+  rotate: 8deg;
+}
+.shot .clip { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+/* 原圖小人只佔中間一塊，放大讓她填滿圓框 */
+.shot img { display: block; width: 100%; height: 100%; transform: scale(1.55) translateY(-1%); }
+
+h1 { margin: 26px 0 6px; font-size: 44px; line-height: 1.2; font-weight: 400; letter-spacing: .02em; }
+h1 small { font-size: .62em; color: var(--muted); margin-left: .25em; }
+
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.roles li {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--peach-soft);
+  font-size: 15px;
+  color: var(--ink);
 }
 
-#profile_shot>img {
-    clip-path: circle();
-    width: 300px;
-    height: 300px;
+/* 連結 */
+.links { display: grid; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; text-align: left; }
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px 12px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.links a:hover, .links a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--ink);
+  background: #fff;
+  outline: none;
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--peach);
+}
+.icon svg { width: 24px; height: 24px; }
+.label { flex: 1; line-height: 1.35; }
+.label b { display: block; font-weight: 400; font-size: 18px; }
+.label span { font-size: 14px; color: var(--muted); }
+.arrow { width: 20px; height: 20px; color: var(--rust); }
+
+/* 自我介紹 */
+.about {
+  position: relative;
+  margin: 44px 0 0;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 2px dashed var(--line);
+  font-size: 19px;
+  text-align: left;
+}
+.about p { margin: 0; }
+.about p + p { margin-top: .4em; }
+.about mark { background: linear-gradient(transparent 60%, var(--peach-soft) 60%); color: inherit; }
+
+footer { padding: 8px 0 48px; text-align: center; font-size: 14px; color: var(--muted); }
+
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  main { padding-top: 40px; }
+  .shot { width: 180px; height: 180px; }
+  .hello { right: -48px; font-size: 17px; }
+  h1 { font-size: 36px; }
+  .about { font-size: 17px; padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; margin: 0 auto; }
+  .marquee-track span + span { display: none; }
+  .shot { transition: none; }
 }
 
-#profile_name>h1 {
-    font-size: 40px;
-}
-
-#profile_subtitle>p {
-    font-size: 20px;
-    color: rgb(119, 116, 116);
-}
-
-#profile_desc>p {
-    font-size: 25px;
-    width: 550px;
-}
-
-.profile {
-    display: flex;
-    flex-direction: column;
-    /* 水平置中 */
-    justify-content: center;
-    /* 垂直置中 */
-    align-items: center;
-}
-
-.rainbow-color {
-    margin-top: 0px;
-    margin-bottom: 10px;
-    background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-a:link {
-    color: rgb(188, 57, 14);
-    background-color: transparent;
-    text-decoration: none;
-  }
-  
-  a:visited {
-    color: rgb(95, 7, 21);
-    background-color: transparent;
-    text-decoration: none;
-  }
+/* 「嗨！」對話框：載入時彈出，點頭像換一句 */
+.hello { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) .4s both; cursor: pointer; user-select: none; }
+.hello.again { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes pop { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .hello, .hello.again { animation: none; } }
